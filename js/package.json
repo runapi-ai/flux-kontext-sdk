@@ -3,7 +3,7 @@
   "runapi": {
     "slug": "flux-kontext"
   },
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "RunAPI Flux Kontext SDK for text-to-image and source-image editing workflows in JavaScript, Python, Ruby, Go, Java, and PHP",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

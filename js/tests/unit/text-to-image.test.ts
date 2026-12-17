@@ -98,7 +98,7 @@ describe('TextToImage', () => {
         aspect_ratio: '1:1',
         enable_translation: true,
         enable_prompt_expansion: true,
-        safety_tolerance: 3,
+        safety_tolerance: 2,
         watermark: 'brand-watermark',
       });
 
@@ -114,7 +114,7 @@ describe('TextToImage', () => {
             aspect_ratio: '1:1',
             enable_translation: true,
             enable_prompt_expansion: true,
-            safety_tolerance: 3,
+            safety_tolerance: 2,
             watermark: 'brand-watermark',
           },
         }

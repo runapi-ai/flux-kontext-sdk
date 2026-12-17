@@ -8,8 +8,7 @@ type TaskStatus string
 // TextToImageParams holds the request parameters for Flux Kontext image creation.
 // By default the endpoint generates an image from scratch. When SourceImageURL is
 // provided, it switches to editing mode — transforming the source image according
-// to the prompt. The SafetyTolerance range differs between modes: 0-6 for
-// generation and 0-2 for editing.
+// to the prompt. SafetyTolerance accepts integers 0-2 (default: 2).
 type TextToImageParams struct {
 	Model                 string `json:"model" help:"required; model slug"`
 	Prompt                string `json:"prompt" help:"required; image description (English only)"`
@@ -18,7 +17,7 @@ type TextToImageParams struct {
 	SourceImageURL        string `json:"source_image_url,omitempty" help:"optional; source image URL for editing mode"`
 	EnableTranslation     *bool  `json:"enable_translation,omitempty" help:"optional; auto-translate non-English prompts. Default: true"`
 	EnablePromptExpansion *bool  `json:"enable_prompt_expansion,omitempty" help:"optional; expand the prompt with more detail. Default: false"`
-	SafetyTolerance       *int   `json:"safety_tolerance,omitempty" help:"optional; 0-6 for generation, 0-2 for editing. Default: 2"`
+	SafetyTolerance       *int   `json:"safety_tolerance,omitempty" help:"optional; 0-2. Default: 2"`
 	CallbackURL           string `json:"callback_url,omitempty" help:"optional; webhook notification URL"`
 	Watermark             string `json:"watermark,omitempty" help:"optional; watermark identifier"`
 }

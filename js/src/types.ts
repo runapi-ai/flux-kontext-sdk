@@ -11,8 +11,9 @@ export type OutputFormat = 'jpeg' | 'png';
 
 /**
  * Parameters for Flux Kontext image creation. Operates in two modes:
- * - **Generation**: omit `source_image_url` to create from scratch. `safety_tolerance` range is 0-6.
- * - **Editing**: provide `source_image_url` to transform the source image according to the prompt. `safety_tolerance` range is 0-2.
+ * - **Generation**: omit `source_image_url` to create from scratch.
+ * - **Editing**: provide `source_image_url` to transform the source image according to the prompt.
+ * `safety_tolerance` accepts integers from 0 to 2 (default: 2) in both modes.
  */
 export interface TextToImageParams {
   model: FluxKontextModel;
@@ -28,7 +29,7 @@ export interface TextToImageParams {
   enable_translation?: boolean;
   /** Expand the prompt with additional detail for richer output (default: false). */
   enable_prompt_expansion?: boolean;
-  /** Content filter tolerance. Range differs by mode: 0-6 for generation, 0-2 for editing (default: 2). */
+  /** Content filter tolerance (0-2, default: 2). */
   safety_tolerance?: number;
   /** Watermark identifier string to embed in the output. */
   watermark?: string;
